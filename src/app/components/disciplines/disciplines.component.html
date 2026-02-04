@@ -1,0 +1,35 @@
+<section id="classes" class="disciplines">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">DISCIPLINES</span>
+      <h2 class="section-title">
+        OUR <span>TRAINING</span> PROGRAMS
+      </h2>
+      <p class="section-description">
+        Choose from a variety of martial arts disciplines taught by world-class instructors.
+      </p>
+    </div>
+
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    } @else {
+      <div class="disciplines-grid">
+        @for (discipline of disciplines; track discipline.id; let i = $index) {
+          <div class="discipline-card" #disciplineCard [style.--card-color]="getIconColor(i)" [style.--delay]="i * 0.1 + 's'">
+            <button class="detail-button"
+                    [attr.aria-label]="'Ver detalle de ' + discipline.name"
+                    (click)="goToDetail(discipline.id)">
+              <span class="arrow-icon">↗</span>
+            </button>
+            <div class="discipline-icon">
+              <img [src]="getIconImage(discipline.icon)" [alt]="discipline.name" class="discipline-img">
+            </div>
+            <h3 class="discipline-name">{{ discipline.name }}</h3>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

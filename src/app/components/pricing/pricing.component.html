@@ -1,0 +1,57 @@
+<section id="pricing" class="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">PRICING</span>
+      <h2 class="section-title">
+        MEMBERSHIP <span>PLANS</span>
+      </h2>
+      <p class="section-description">
+        Choose the plan that fits your training goals and budget.
+      </p>
+
+      <!-- Toggle Switch -->
+      <div class="pricing-toggle">
+        <span [class.active]="!isYearly">Monthly</span>
+        <button class="toggle-btn" (click)="togglePricing()" [class.yearly]="isYearly">
+          <span class="toggle-indicator"></span>
+        </button>
+        <span [class.active]="isYearly">Yearly <small>(2 months free)</small></span>
+      </div>
+    </div>
+
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    } @else {
+      <div class="plans-grid">
+        @for (plan of plans; track plan.id) {
+          <div class="plan-card" #planCard [class.popular]="plan.isPopular">
+            @if (plan.isPopular) {
+              <div class="popular-badge">MOST POPULAR</div>
+            }
+            <div class="plan-badge">{{ plan.name }}</div>
+            <div class="plan-price">
+              <span class="currency">$</span>
+              <span class="amount">{{ getPrice(plan) }}</span>
+              <span class="period">/{{ getPeriod() }}</span>
+            </div>
+            <ul class="plan-features">
+              @for (feature of plan.features; track feature) {
+                <li>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+            <button class="plan-btn" [class.primary]="plan.isPopular">
+              {{ plan.buttonText }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

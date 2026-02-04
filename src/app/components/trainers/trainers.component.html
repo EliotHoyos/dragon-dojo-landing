@@ -1,0 +1,101 @@
+<section id="trainers" class="trainers">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header-left">
+        <span class="section-subtitle">TEAM</span>
+        <h2 class="section-title">
+          OUR <span>EXPERT</span> MASTERS
+        </h2>
+        <p class="section-description">
+          Learn from world-class martial artists with decades of experience.
+        </p>
+      </div>
+      <div class="nav-buttons" [class.hidden]="trainers.length <= 4">
+        <button class="nav-btn prev" (click)="prevSlide()" [disabled]="!canGoPrev">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="nav-btn next" (click)="nextSlide()" [disabled]="!canGoNext">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+      </div>
+    } @else if (trainers.length === 0) {
+      <!-- Estado vacío: ningún instructor publicado -->
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 class="empty-title">No hay instructores disponibles</h3>
+        <p class="empty-description">Pronto se agregarán nuestros expertos.<br>¡Vuelve más tarde!</p>
+      </div>
+    } @else {
+      <div class="trainers-carousel">
+        <div class="trainers-track" [style.transform]="'translateX(' + (-currentSlide * 25) + '%)'">
+          @for (trainer of trainers; track trainer.id; let i = $index) {
+            <div class="trainer-card" #trainerCard [style.--delay]="i * 0.12 + 's'">
+              <div class="trainer-image">
+                <img [src]="trainer.imageUrl" [alt]="trainer.name">
+                <div class="trainer-overlay">
+                  <div class="social-links">
+                    @if (trainer.socialLinks && trainer.socialLinks.facebook) {
+                      <a [href]="trainer.socialLinks.facebook" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                      </a>
+                    }
+                    @if (trainer.socialLinks && trainer.socialLinks.instagram) {
+                      <a [href]="trainer.socialLinks.instagram" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                      </a>
+                    }
+                    @if (trainer.socialLinks && trainer.socialLinks.twitter) {
+                      <a [href]="getTwitterUrl(trainer.socialLinks.twitter!)" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                        </svg>
+                      </a>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="trainer-info">
+                <div class="trainer-meta">
+                  <span class="karate-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                      <path d="m10 22l-.5-9l-3.175-1.825l-.35 1.3L8 16l-1.725 1L3.8 12.75L5 8.45l5.75-3.3L8 2.4L9.4 1L14 5.575L10.4 7.65l1.2 1.05L19.8 2L21 3.4L12.5 12L12 22zM5 7q-.825 0-1.412-.587T3 5t.588-1.412T5 3t1.413.588T7 5t-.587 1.413T5 7"/>
+                    </svg>
+                  </span>
+                  <span class="belt-badge" [class]="'belt-' + (trainer.belt_level || 'blanca') | lowercase">
+                    <span class="belt-stripe"></span>
+                    {{ trainer.belt_level || 'Blanca' }}
+                  </span>
+                </div>
+                <h3 class="trainer-name">{{ trainer.name }}</h3>
+                <p class="trainer-role">{{ trainer.specialty }} - {{ trainer.role }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>

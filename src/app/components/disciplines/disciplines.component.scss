@@ -1,0 +1,342 @@
+$font-heading: 'Space Grotesk', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+.disciplines {
+  padding: 100px 0;
+  background-color: var(--color-bg-secondary);
+  transition: background-color 0.4s ease;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+
+  @media (max-width: 768px) {
+    padding: 0 24px;
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  display: block;
+  font-family: $font-heading;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: $font-heading;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+  transition: color 0.4s ease;
+
+  span {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+.section-description {
+  font-family: $font-body;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+  transition: color 0.4s ease;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.disciplines-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.discipline-card {
+  --card-color: #3498db;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--delay, 0s);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--card-color);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    border-color: var(--card-color);
+    transform: translateY(-12px);
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.15),
+      0 0 0 1px var(--card-color);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .discipline-icon {
+      transform: scale(1.15) rotate(5deg);
+
+      &::after {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    .discipline-img {
+      filter: drop-shadow(0 8px 16px var(--card-color));
+    }
+
+    .discipline-name {
+      color: var(--card-color);
+      transform: translateY(-4px);
+    }
+  }
+
+  &.visible:hover {
+    transform: translateY(-12px);
+  }
+
+  &:active {
+    transform: translateY(-8px);
+  }
+}
+
+.discipline-icon {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    background: radial-gradient(circle, var(--card-color) 0%, transparent 70%);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 0;
+  }
+}
+
+.discipline-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+
+  filter:
+    brightness(0)
+    saturate(100%)
+    invert(48%)
+    sepia(79%)
+    saturate(500%)
+    hue-rotate(var(--hue-rotate, 180deg));
+}
+
+// Color variations for each card
+.discipline-card:nth-child(1) {
+  --card-color: #2ecc71;
+  --hue-rotate: 120deg;
+}
+
+.discipline-card:nth-child(2) {
+  --card-color: #f39c12;
+  --hue-rotate: 40deg;
+}
+
+.discipline-card:nth-child(3) {
+  --card-color: #9b59b6;
+  --hue-rotate: 280deg;
+}
+
+.discipline-card:nth-child(4) {
+  --card-color: #3498db;
+  --hue-rotate: 200deg;
+}
+
+.discipline-card:nth-child(5) {
+  --card-color: #e74c3c;
+  --hue-rotate: 0deg;
+}
+
+.discipline-card:nth-child(6) {
+  --card-color: #1abc9c;
+  --hue-rotate: 160deg;
+}
+
+.discipline-card:nth-child(7) {
+  --card-color: #f1c40f;
+  --hue-rotate: 50deg;
+}
+
+.discipline-card:nth-child(8) {
+  --card-color: #e67e22;
+  --hue-rotate: 30deg;
+}
+
+.discipline-name {
+  font-family: $font-heading;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Hover animation for icon bounce
+@keyframes icon-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.discipline-card:hover .discipline-icon {
+  animation: icon-bounce 0.6s ease;
+}
+
+// Detail button styles
+.detail-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.6) rotate(-90deg);
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  z-index: 10;
+
+  .arrow-icon {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    transform: scale(1.2) rotate(0deg);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    background: #dc2626;
+
+    .arrow-icon {
+      transform: translate(3px, -3px) scale(1.1);
+    }
+  }
+
+  &:active {
+    transform: scale(1.05) rotate(0deg);
+  }
+}
+
+.discipline-card:hover .detail-button {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) rotate(0deg);
+  animation: button-pop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes button-pop {
+  0% {
+    transform: scale(0.6) rotate(-90deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}

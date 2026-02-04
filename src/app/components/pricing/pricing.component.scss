@@ -1,0 +1,332 @@
+$font-heading: 'Space Grotesk', sans-serif;
+$font-body: 'Inter', sans-serif;
+
+.pricing {
+  padding: 100px 0;
+  background-color: var(--color-bg-secondary);
+  transition: background-color 0.4s ease;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 80px;
+
+  @media (max-width: 768px) {
+    padding: 0 24px;
+  }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  display: block;
+  font-family: $font-heading;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: $font-heading;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+  transition: color 0.4s ease;
+
+  span {
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+.section-description {
+  font-family: $font-body;
+  font-size: 16px;
+  color: var(--color-text-muted);
+  max-width: 500px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+  transition: color 0.4s ease;
+}
+
+// Pricing Toggle
+.pricing-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  span {
+    font-family: $font-heading;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    transition: color 0.3s ease;
+
+    &.active {
+      color: var(--color-text-primary);
+    }
+
+    small {
+      color: var(--color-primary);
+      font-size: 12px;
+    }
+  }
+}
+
+.toggle-btn {
+  width: 56px;
+  height: 28px;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+
+  &.yearly {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    .toggle-indicator {
+      transform: translateX(28px);
+    }
+  }
+}
+
+.toggle-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-text-primary);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+// Loading
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Plans Grid
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+.plan-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: 40px;
+  position: relative;
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &:nth-child(1) { transition-delay: 0.1s; }
+  &:nth-child(2) { transition-delay: 0.2s; }
+  &:nth-child(3) { transition-delay: 0.3s; }
+
+  &:hover {
+    border-color: rgba(255, 59, 48, 0.5);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+  }
+
+  &.visible:hover {
+    transform: translateY(-8px);
+  }
+
+  &.popular {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    .plan-badge {
+      background-color: rgba(0, 0, 0, 0.2);
+      color: #FFFFFF;
+    }
+
+    .plan-price {
+      .currency,
+      .amount {
+        color: #FFFFFF;
+      }
+
+      .period {
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+
+    .plan-features li {
+      color: #FFFFFF;
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+
+      svg {
+        color: #FFFFFF;
+      }
+    }
+
+    .plan-btn {
+      background-color: #FFFFFF;
+      color: var(--color-primary);
+      border-color: #FFFFFF;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+}
+
+.popular-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: $font-heading;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: #FFFFFF;
+  padding: 6px 12px;
+}
+
+.plan-badge {
+  display: inline-block;
+  font-family: $font-heading;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: var(--color-bg-elevated);
+  padding: 8px 16px;
+  margin-bottom: 24px;
+  transition: background-color 0.4s ease;
+}
+
+.plan-price {
+  margin-bottom: 24px;
+
+  .currency {
+    font-family: $font-heading;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    vertical-align: top;
+    transition: color 0.4s ease;
+  }
+
+  .amount {
+    font-family: $font-heading;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1;
+    transition: color 0.4s ease;
+  }
+
+  .period {
+    font-family: $font-body;
+    font-size: 16px;
+    color: var(--color-text-muted);
+    transition: color 0.4s ease;
+  }
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 32px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: $font-body;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+    transition: color 0.4s ease, border-color 0.4s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    svg {
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+  }
+}
+
+.plan-btn {
+  width: 100%;
+  padding: 16px;
+  font-family: $font-heading;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background-color: transparent;
+  border: 1px solid var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+  }
+
+  &.primary {
+    background-color: #FFFFFF;
+    color: var(--color-primary);
+    border-color: #FFFFFF;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.9);
+    }
+  }
+}

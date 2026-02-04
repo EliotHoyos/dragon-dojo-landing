@@ -1,0 +1,28 @@
+<section id="about" class="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-subtitle">ABOUT</span>
+      <h2 class="section-title">
+        ABOUT <span>DRAGON DOJO</span>
+      </h2>
+      <p class="section-description">
+        Dragon Dojo has been transforming lives through martial arts since 1995.
+        We offer world-class training in multiple disciplines with certified masters.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      @for (feature of features; track feature.title; let i = $index) {
+        <div class="feature-card" #featureCard [style.--delay]="i * 0.15 + 's'">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="getIconPath(feature.icon)"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
